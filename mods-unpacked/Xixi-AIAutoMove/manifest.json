@@ -1,0 +1,18 @@
+{
+    "name": "AIAutoMove",
+    "namespace": "Xixi",
+    "version_number": "1.0.0",
+    "website_url": "https://github.com/xixi-cc/brotato-ai-auto-move",
+    "description": "AI Auto Move / AI自动走位 — Unified Expected-HP Arbiter auto-dodge & optional full-run bot for Brotato (D0-D6, built-in bilingual CN/EN UI, tree cutting, evo-route selection).",
+    "dependencies": [],
+    "extra": {
+        "godot": {
+            "authors": ["Xixi"],
+            "compatible_mod_loader_version": ["6.0.0", "6.1.0", "6.3.0"],
+            "compatible_game_version": ["1.2.0.8", "1.1.15.4", "1.1.15.3", "1.1.15.2", "1.1.15.1", "1.1.15"],
+            "incompatibilities": ["BlackTriangle-FullAutoBot"],
+            "load_before": [],
+            "tags": ["Utilities", "GUI", "New Mechanics"]
+        }
+    }
+}
