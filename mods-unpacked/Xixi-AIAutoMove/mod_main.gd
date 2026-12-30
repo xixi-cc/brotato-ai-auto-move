@@ -12,9 +12,6 @@ const _BOT_RUNNER_SCRIPT := preload("res://mods-unpacked/Xixi-AIAutoMove/bot/bot
 func _init():
 	ModLoaderLog.info("Init", LOG_NAME)
 	ModLoaderMod.install_script_extension(
-		"res://mods-unpacked/Xixi-AIAutoMove/extensions/ui/menus/run/difficulty_selection/difficulty_selection.gd"
-	)
-	ModLoaderMod.install_script_extension(
 		"res://mods-unpacked/Xixi-AIAutoMove/extensions/entities/units/movement_behaviors/player_movement_behavior.gd"
 	)
 	ModLoaderMod.install_script_extension(

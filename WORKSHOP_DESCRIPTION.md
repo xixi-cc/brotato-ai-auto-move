@@ -4,7 +4,7 @@
 > **推荐标签**：`Utilities`、`GUI`、`New Mechanics`（与游戏自带 `steam_data.json` 标签列表一致）
 > **封面图**：`preview.png`（512×512 PNG，< 1MB）
 > **发布包**：`dist/Xixi-AIAutoMove.zip`（顶层路径 `mods-unpacked/Xixi-AIAutoMove/...`，纯 GDScript，无 `.dll` / 二进制文件）
-> **兼容版本**：Brotato `1.1.15` ~ `1.2.0.8`，ModLoader `6.0.0` ~ `6.3.0`（支持本体与深渊 DLC 全角色）
+> **兼容版本**：Brotato `1.1.15` ~ `1.2.0.8`，ModLoader `6.0.0` ~ `6.3.0`（支持本体、深渊 DLC 与远古恐慌 DLC）
 > **互斥提示**：与原版 `BlackTriangle-FullAutoBot` 互斥，请只启用其中一个。
 
 ---
@@ -12,7 +12,7 @@
 ## 一、可直接复制粘贴的创意工坊简介（中英双语）
 
 ```text
-[h1]AI自动走位 / AI Auto Move (v1.0.0)[/h1]
+[h1]AI自动走位 / AI Auto Move (v1.3.0)[/h1]
 
 [b]单 Mod 内置中英双语 · 自动跟随游戏语言，也可在设置中随时切换（Auto / 中文 / English）[/b]
 [b]Built-in CN/EN UI · Auto-follows game language, or switch anytime in Options (Auto / 中文 / English)[/b]
@@ -22,19 +22,18 @@
 
 [b]核心特性：[/b]
 [list]
-[*] [b]独立模块开关 + 自选难度（D0–D6）[/b]：可分别开关「自动走位 / 自动商店 / 自动升级 / 自动开箱 / 手动方向键临时接管」，选好开关后直接点击任意难度开局（不再强制 D6）。
-[*] [b]期望扣血仲裁走位（60Hz）[/b]：24 方向 + 原地 + 2 轮二分细化（3.75° 精度），结合慢速弹幕动态预警、残血致死率缩放、墙面真实滑移与卡角脱困（Pin Escape）。
-[*] [b]深度实战感知[/b]：冲锋怪蓄力走廊提前让道、Boss/精英动画时间窗（可穿过未激活预警走廊）、细长刀光多段拆解、怪身旋转环绕弹幕（Pivot）、激光射线、刷怪红叉、酸液潭、油潭、地图坑洞与毒果避让，自动过滤幻影弹幕与魅惑友军。
-[*] [b]内置收益与路线策略[/b]：安全时自动砍树与追杀宝箱怪、满血积极捡宝箱、炮台/工程流温和守家锚点，并支持开局三选一进化路线（不限 / 异变路线 / 机械路线，主动吃目标果并绕开另一路线果）。
-[*] [b]站桩 / 移动增益识别[/b]：士兵、雕像、变色龙在安全期自动站桩输出，来弹瞬间闪避；疾行者等移动增益构筑保持不停步。
+[*] [b]零卡顿标量两阶段仲裁器（60Hz）[/b]：18 全速方向 + 6 灵巧微步 + 原地 + 第二阶段 5 支点扇形与二分细化，80+ 怪潮提速 >12×；120 波留出验证集总受击下降 48.1%，砍树率 98.3%，残血吃果率 100%，目标进化果 97.9%，误吃对立果 0。
+[*] [b]极简界面与第 1 波选路线弹窗[/b]：移除选角与难度界面的多余控件；第 1 波弹窗内置清晰中文字体（异变 / 机械 / 随机，支持 1 / 2 / 3 快捷键）。
+[*] [b]拾取对齐与满血吃果纪律[/b]：修正 ItemPickupArea 与 Hurtbox 的 12px 偏移并加入怪群门控近距漏斗，消除果子/进化果附近徘徊；满血时不误吃普通果（保留满血吃果增益/爆炸道具例外），持有 HungryHungryDinosaur 且高血量时留果给宠物。
+[*] [b]战力进攻校准与道具/敌人战术取舍[/b]：DPS 充足时主动拉近输出；护卫友方恐龙蛋并锁定攻击者；优先点杀敌方卵/辅助/治疗/刷怪怪；利用 DocMoth / Garden / 治疗炮台收益区；尊重 Streamer 站立生钱与汽油桶水洼增益；强化砍树坚持度、掉果停留与波末直冲。
 [*] [b]64 角色商店/升级策略与 Bug 修复[/b]：保留全角色模板，修复原版真实百分比护甲公式、升级界面刷新失效、开箱武器限制遗漏，并加入温和性价比排序。
 [/list]
 
 [b]使用方法：[/b]
 [olist]
 [*] 确保 Steam 启动选项包含 [code]--enable-mods[/code]。
-[*] 难度选择界面底部配置快捷开关与进化路线（机器人图标为总开关），点击任意难度 D0–D6 即可开局。
-[*] 局内按 [b]F8[/b] 随时开关 AI 托管；打开 [b]ESC → 设置 → AI自动走位[/b] 可调整全部开关和界面语言。
+[*] 第 1 波开局弹窗选择路线（异变 / 机械 / 随机，支持点击或按 1 / 2 / 3）。
+[*] 局内按 [b]F8[/b] 随时开关 AI 托管；打开 [b]ESC → 设置 → AI自动走位[/b] 可调整开关（启用 AI / 自动走位 / 自动商店 / 自动升级与开箱）与路线。
 [/olist]
 
 [b]兼容性提示：[/b]
@@ -50,19 +49,18 @@ A high-precision auto-dodge and optional full-run bot powered by a [b]Unified Ex
 
 [b]Key Features:[/b]
 [list]
-[*] [b]Per-Feature Toggles & Any Difficulty (D0–D6)[/b]: Toggle Auto Move, Auto Shop, Auto Level-Up, Auto Crate, and Temporary Manual Override independently. Click any difficulty (D0–D6) to launch.
-[*] [b]Expected-HP Arbiter (60Hz)[/b]: 24 headings + stand-still + 2 bisection rounds (3.75° effective resolution), slow-projectile distance lookahead, low-HP lethality scaling, real wall-slide velocity, and pin-escape tangent sliding.
-[*] [b]Rich Threat Perception[/b]: Charger dash wind-up corridors, animation hitbox windows (sprint through unarmed telegraphs), segmented blade hitboxes, Pivot-mounted orbiters, laser beams, spawn telegraphs, acid/petrol puddles, holes, poisoned fruits, plus phantom-projectile and charmed-ally filtering.
-[*] [b]Built-In Objectives & Evo Routes[/b]: Safe tree cutting, loot-alien chasing, crate pickup even at full HP, turret anchor leash for engineering builds, and selectable evolution route (Any / Mutation / Meca).
-[*] [b]Stand-Still & Moving Buff Support[/b]: Soldier, Statue, and Chameleon stand still when safe and dodge immediately on threats; moving-buff builds never stall.
+[*] [b]Zero-Stutter Scalar 2-Stage Arbiter (60Hz)[/b]: 18 full-speed headings + 6 nimble micro-steps + stand-still + Stage-2 pivot fan & bisection, >12x faster in 80+ enemy crowds. Held-out 120-wave benchmark: -48.1% total hits vs v1.1.0, 98.3% tree rate, 100% low-HP fruit pickup, 97.9% target evo pickup, 0 wrong-route fruits.
+[*] [b]Minimalist UI & Wave-1 Route Popup[/b]: Clean character/difficulty screens; Wave 1 opens a crisp CJK-font popup (Mutation / Meca / Random, hotkeys 1 / 2 / 3).
+[*] [b]Anti-Orbit Pickups & Full-HP Fruit Discipline[/b]: Fixed 12px ItemPickupArea/Hurtbox offset with a crowd-gated close pickup funnel; skips normal fruits at full HP unless full-HP fruit buff/explosion items apply, and saves fruits for HungryHungryDinosaur at high HP.
+[*] [b]Calibrated Aggression & Tactical Mastery[/b]: Presses in when build DPS is high; guards friendly DinoEgg pets; prioritizes enemy eggs/buffers/healers/spawners; uses DocMoth, Garden, and Healing Turret zones; honors Streamer stand-still gold and petrol puddle buffs; stronger tree commitment, drop linger, and wave-end rush.
 [*] [b]64-Character Build Profiles & Fixes[/b]: Fixes real percentage armor math, level-up reroll detection, crate weapon restrictions, and gentle price-efficiency ordering.
 [/list]
 
 [b]How to Use:[/b]
 [olist]
 [*] Ensure Steam launch options include [code]--enable-mods[/code].
-[*] Configure toggles and Evo Route on the bottom bar of the difficulty screen (the robot icon toggles AI on/off), then click any difficulty (D0–D6).
-[*] Press [b]F8[/b] anytime in-game to toggle AI, or open [b]ESC > Options > AI Auto Move[/b] for all options and language selection.
+[*] Choose your evolution route at the start of Wave 1 (Mutation / Meca / Random — click or press 1 / 2 / 3).
+[*] Press [b]F8[/b] anytime in-game to toggle AI, or open [b]ESC > Options > AI Auto Move[/b] for streamlined toggles (Enable AI / Auto Move / Auto Shop / Auto Level-Up & Crate) and route selection.
 [/olist]
 
 [b]Compatibility:[/b]

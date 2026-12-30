@@ -13,26 +13,26 @@ A high-precision auto-dodge and optional full-run bot for Brotato powered by a *
 ## 核心特性 / Key Features
 
 ### 中文
-- **独立模块开关 + 自选难度（D0–D6）**：可分别开关「自动走位 / 自动商店 / 自动升级 / 自动开箱 / 手动方向键临时接管」，选好开关后点击任意难度即可开局（不再强制 D6）。
-- **期望扣血仲裁走位（60Hz）**：24 方向 + 原地 + 2 轮二分细化（3.75° 精度），结合慢速弹幕动态预警、残血致死率缩放、墙面真实滑移与卡角脱困（Pin Escape）。
+- **零卡顿标量两阶段仲裁器（60Hz）**：18 全速方向 + 6 灵巧微步（半速）+ 原地 + 第二阶段 5 支点扇形与二分细化，在 80+ 怪潮下提速 **>12×**（实测第 6 波怪潮平均 `< 2.2 ms`）。留出 120 波连续仿真验证中，总受击次数相对 `v1.1.0` 下降 **48.1%**（`2.60 → 1.35`/波），砍树完成率 **98.3%**、残血吃果率 **100%**、目标进化果拾取率 **97.9%**、误吃对立果 **0**。
+- **极简界面与第 1 波选路线弹窗**：移除角色与难度选择界面的额外控件；进入第 1 波时弹出清晰中文字体路线选择（`异变 / 机械 / 随机`，支持快捷键 `1 / 2 / 3` 或点击）。
+- **拾取坐标对齐与满血吃果纪律**：修正角色 `ItemPickupArea` 与 `Hurtbox` 之间 `12px` 垂直偏移，加入怪群门控的近距拾取漏斗，消除果子/进化果附近徘徊；满血时不误吃普通果子（保留满血吃果加属性/爆炸道具例外），持有 `HungryHungryDinosaur` 且高血量时主动留果给宠物。
+- **战力进攻校准与道具/敌人战术取舍**：DPS 充足时主动拉近输出并保持硬威胁躲避；护卫友方 `DinoEgg` 恐龙蛋并锁定附近攻击者；优先点杀敌方卵/孵化者与辅助/治疗/刷怪怪；利用 `DocMoth` / `Garden` / 治疗炮台收益区；尊重 `Streamer` 站立生钱与汽油桶水洼增益；砍树坚持度强化、掉果停留与波末直冲。
 - **深度实战感知**：冲锋怪蓄力走廊提前让道、Boss/精英动画时间窗（可穿过未激活预警走廊）、细长刀光多段拆解、怪身旋转环绕弹幕（Pivot）、激光射线、刷怪红叉、酸液潭、油潭、地图坑洞与毒果避让，自动过滤幻影弹幕与魅惑友军。
-- **内置收益与路线策略**：安全时自动砍树与追杀宝箱怪、满血积极捡宝箱、炮台/工程流温和守家锚点，支持开局三选一进化路线（不限 / 异变路线 / 机械路线，主动吃目标果并绕开另一路线果）。
-- **站桩 / 移动增益识别**：士兵、雕像、变色龙在安全期自动站桩输出，来弹瞬间闪避；疾行者等移动增益构筑保持不停步。
 - **64 角色商店/升级策略与 Bug 修复**：保留全角色模板，修复真实百分比护甲公式、升级界面刷新失效、开箱武器限制遗漏，并加入温和性价比排序。
 
 ### English
-- **Per-Feature Toggles & Any Difficulty (D0–D6)**: Independently toggle Auto Move, Auto Shop, Auto Level-Up, Auto Crate, and Temporary Manual Override, then click any difficulty (D0–D6) to start.
-- **Expected-HP Arbiter (60Hz)**: 24 headings + stand-still + 2 bisection rounds (3.75° effective resolution), slow-projectile distance lookahead, low-HP lethality scaling, real wall-slide velocity, and pin-escape tangent sliding.
+- **Zero-Stutter Scalar 2-Stage Arbiter (60Hz)**: 18 full-speed headings + 6 nimble half-speed micro-steps + stand-still, plus a Stage-2 pivot fan and bisection refinement — **>12× faster** in 80+ enemy crowds (`< 2.2 ms` avg in live Wave 6). On the held-out 120-wave continuous benchmark, total hits dropped **48.1%** vs `v1.1.0` (`2.60 → 1.35`/wave) with **98.3%** tree rate, **100%** low-HP fruit pickup, **97.9%** target evo-fruit pickup, and **0** wrong-route fruits eaten.
+- **Minimalist UI & Crisp Wave-1 Route Popup**: Clean character and difficulty screens with no added clutter; Wave 1 opens a clear CJK-font route popup (`Mutation / Meca / Random`, click or press `1 / 2 / 3`).
+- **Anti-Orbit Pickup Alignment & Full-HP Fruit Discipline**: Fixed the `12px` vertical offset between `ItemPickupArea` and `Hurtbox` and added a crowd-gated close pickup funnel to eliminate fruit/evo hovering. Skips normal fruits at full HP unless build items grant full-HP fruit stats or explosions, and saves fruits for `HungryHungryDinosaur` at high HP.
+- **Calibrated Combat Aggression & Tactical Mastery**: Presses in proactively when build DPS is high while preserving hard threat dodging; guards friendly `DinoEgg` pets and locks onto nearby attackers; prioritizes enemy eggs/hatchers and buffer/healer/spawner units; uses `DocMoth`, `Garden`, and Healing Turret sustain zones; honors `Streamer` stand-still gold generation and petrol puddle buffs; stronger tree-cutting commitment, post-tree drop linger, and wave-end rush.
 - **Rich Threat Perception**: Charger dash wind-up corridors, animation hitbox windows (sprint through unarmed telegraphs), segmented blade hitboxes, Pivot-mounted orbiters, laser beams, spawn telegraphs, acid/petrol puddles, holes, poisoned fruits, plus phantom-projectile and charmed-ally filtering.
-- **Built-In Objectives & Evo Routes**: Safe tree cutting, loot-alien chasing, crate pickup even at full HP, turret anchor leash for engineering builds, and selectable evolution route (Any / Mutation / Meca).
-- **Stand-Still & Moving Buff Support**: Soldier, Statue, and Chameleon stand still when safe and dodge immediately on threats; moving-buff builds never stall.
 - **64-Character Build Profiles & Fixes**: Fixes real percentage armor math, level-up reroll detection, crate weapon restrictions, and gentle price-efficiency ordering.
 
 ---
 
 ## 兼容性 / Compatibility
 
-- **Brotato**: `1.1.15` ~ `1.2.0.8`（支持本体与深渊 DLC 全角色 / Base game & Abyssal Terrors DLC）
+- **Brotato**: `1.1.15` ~ `1.2.0.8`（支持本体、深渊 DLC 与远古恐慌 DLC / Base game, Abyssal Terrors & Primal Dread DLC）
 - **ModLoader**: `6.0.0` ~ `6.3.0`
 - **互斥提示 / Conflict**: 与原版 `BlackTriangle-FullAutoBot` 互斥，请只启用其中一个。/ Incompatible with `BlackTriangle-FullAutoBot` — enable only one.
 - **搭配提示 / Note**: 若同时使用其他自动过商店 / 自动下一波 Mod（如 `PCY-AutoNextWave`），请关闭其中一方的自动商店功能以免冲突。
@@ -64,17 +64,20 @@ A high-precision auto-dodge and optional full-run bot for Brotato powered by a *
 
 ## 使用说明 / Controls
 
-- **难度选择界面底部**：配置快捷开关与进化路线（机器人图标为总开关），点击任意难度 D0–D6 开局。
-- **`F8`**：局内随时开关 AI 托管。
-- **`ESC → 设置 → AI自动走位` / `ESC > Options > AI Auto Move`**：调整全部开关与界面语言（`Auto` / `中文` / `English`）。
+- **第 1 波开局弹窗**：选择路线 `异变 / 机械 / 随机`（`Mutation / Meca / Random`），支持鼠标点击或按快捷键 `1 / 2 / 3`。
+- **`F8`**：局内随时开关 AI 托管；启用手动临时接管时，按移动方向键可随时接管走位。
+- **`ESC → 设置 → AI自动走位` / `ESC > Options > AI Auto Move`**：精简开关（`启用 AI`、`自动走位`、`自动商店`、`自动升级与开箱`）与路线选择。
 
 ---
 
 ## 开发测试与打包 / Development & Packaging
 
 ```bash
-# 运行离线仿真回归测试（12/12 场景）
+# 运行离线仿真回归测试（24/24 场景）
 python3 test_arbiter_sim.py
+
+# 运行 60Hz 连续多波次独立留出验证集基准（5 类场景 × 24 种子 = 120 波）
+python3 sim_arena_bench.py --arbiter v04 --split val
 
 # 重新构建发布压缩包 dist/Xixi-AIAutoMove.zip
 ./build_release.sh
